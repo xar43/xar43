@@ -1,52 +1,62 @@
 import json
 import os
+import re
 import urllib.request
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "xar43")
-TOKEN = os.environ["GITHUB_TOKEN"]
+TOKEN = os.environ.get("STATS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 
-QUERY = """
-query($login: String!) {
-  user(login: $login) {
-    pullRequests(states: MERGED) {
-      totalCount
+
+def api_get(url: str) -> dict | list:
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "profile-stats-updater",
     }
-    repositories(privacy: PUBLIC, ownerAffiliations: OWNER) {
-      totalCount
-      nodes {
-        stargazerCount
-      }
-    }
-    contributionsCollection {
-      contributionCalendar {
-        totalContributions
-      }
-    }
-  }
-}
-"""
+    if TOKEN:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode())
+
+
+def fetch_contributions_public(username: str) -> int:
+    url = f"https://github.com/users/{username}/contributions"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "profile-stats-updater"},
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        html = resp.read().decode("utf-8", errors="ignore")
+    match = re.search(r"([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year", html)
+    if match:
+        return int(match.group(1).replace(",", ""))
+    return 0
 
 
 def fetch_stats() -> tuple[int, int, int, int]:
-    payload = json.dumps({"query": QUERY, "variables": {"login": USERNAME}}).encode()
-    req = urllib.request.Request(
-        "https://api.github.com/graphql",
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {TOKEN}",
-            "Content-Type": "application/json",
-            "User-Agent": "profile-stats-updater",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = json.loads(resp.read().decode())
+    user_info = api_get(f"https://api.github.com/users/{USERNAME}")
+    repos_count = int(user_info["public_repos"])
 
-    user = data["data"]["user"]
-    merged_prs = user["pullRequests"]["totalCount"]
-    repos = user["repositories"]["totalCount"]
-    contributions = user["contributionsCollection"]["contributionCalendar"]["totalContributions"]
-    stars = sum(node["stargazerCount"] for node in user["repositories"]["nodes"])
-    return merged_prs, repos, contributions, stars
+    stars = 0
+    page = 1
+    while True:
+        repos = api_get(
+            f"https://api.github.com/users/{USERNAME}/repos?per_page=100&page={page}&type=owner"
+        )
+        if not repos:
+            break
+        stars += sum(int(repo.get("stargazers_count", 0)) for repo in repos)
+        if len(repos) < 100:
+            break
+        page += 1
+
+    pr_search = api_get(
+        f"https://api.github.com/search/issues?q=is:pr+author:{USERNAME}+is:merged&per_page=1"
+    )
+    merged_prs = int(pr_search["total_count"])
+
+    contributions = fetch_contributions_public(USERNAME)
+    return merged_prs, repos_count, contributions, stars
 
 
 def render_svg(merged_prs: int, repos: int, contributions: int, stars: int) -> str:
