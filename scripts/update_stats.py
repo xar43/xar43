@@ -170,18 +170,18 @@ def render_contributions_svg(total: int, cells: list[tuple[date, int]]) -> str:
     }
 
     grid_rects = []
+    active_points: list[tuple[float, float, str]] = []
+    cell_size = 11
+    step = 15
+    start_x = 34
+    start_y = 58
+
     if cells:
         first_date = cells[0][0]
-        # Align col 0 to the Sunday of first_date's week
         days_since_sunday = (first_date.weekday() + 1) % 7
         first_sunday = date.fromordinal(first_date.toordinal() - days_since_sunday)
         max_col = max((d.toordinal() - first_sunday.toordinal()) // 7 for d, _ in cells)
         col_offset = max(0, max_col - 51)
-
-        cell_size = 11
-        step = 15
-        start_x = 34
-        start_y = 58
 
         for d, level in cells:
             col = ((d.toordinal() - first_sunday.toordinal()) // 7) - col_offset
@@ -191,52 +191,100 @@ def render_contributions_svg(total: int, cells: list[tuple[date, int]]) -> str:
             x = start_x + col * step
             y = start_y + row * step
             fill = palette.get(level, palette[0])
-            if level >= 3:
-                grid_rects.append(
-                    f'  <rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" rx="2.5" fill="{fill}">\n'
-                    f'    <animate attributeName="opacity" values="0.72;1;0.72" dur="3.4s" begin="{(col % 7) * 0.25:.2f}s" repeatCount="indefinite"/>\n'
-                    f'  </rect>'
-                )
+            if level > 0:
+                active_points.append((x + cell_size / 2, y + cell_size / 2, fill))
             else:
                 grid_rects.append(
                     f'  <rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" rx="2.5" fill="{fill}"/>'
                 )
 
-    return f"""<svg width="850" height="236" viewBox="0 0 850 236" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="scanTrail" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#fafafa" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#fafafa" stop-opacity="0.9"/>
-    </linearGradient>
-  </defs>
+    # Build orthogonal Snake path through every active commit square in chronological order
+    snake_svg = ""
+    if len(active_points) >= 2:
+        cum_dists = [0.0]
+        path_cmds = [f"M {active_points[0][0]:.1f} {active_points[0][1]:.1f}"]
+        prev_x, prev_y, _ = active_points[0]
+        for cx, cy, _ in active_points[1:]:
+            if cx != prev_x:
+                path_cmds.append(f"H {cx:.1f}")
+            if cy != prev_y:
+                path_cmds.append(f"V {cy:.1f}")
+            cum_dists.append(cum_dists[-1] + abs(cx - prev_x) + abs(cy - prev_y))
+            prev_x, prev_y = cx, cy
 
-  <rect x="1" y="1" width="848" height="234" rx="12" fill="#0b0d10" stroke="#262626" stroke-width="1.5"/>
+        snake_path = " ".join(path_cmds)
+        total_len = max(1.0, cum_dists[-1])
+        dur = max(10.0, min(24.0, total_len / 95.0))
+
+        # Render active squares that briefly flash white as the Snake passes through each one
+        for idx, (cx, cy, base_fill) in enumerate(active_points):
+            x = int(round(cx - cell_size / 2))
+            y = int(round(cy - cell_size / 2))
+            frac = cum_dists[idx] / total_len
+            if frac <= 0.01:
+                anim = (
+                    f'    <animate attributeName="fill" values="#ffffff;#ffffff;{base_fill};{base_fill}" '
+                    f'keyTimes="0;0.025;0.07;1" dur="{dur:.2f}s" repeatCount="indefinite"/>'
+                )
+            elif frac >= 0.98:
+                anim = (
+                    f'    <animate attributeName="fill" values="{base_fill};{base_fill};#ffffff;#ffffff" '
+                    f'keyTimes="0;0.94;0.975;1" dur="{dur:.2f}s" repeatCount="indefinite"/>'
+                )
+            else:
+                t1 = max(0.002, frac - 0.006)
+                t2 = min(0.994, max(t1 + 0.003, frac + 0.004))
+                t3 = min(0.997, max(t2 + 0.003, frac + 0.022))
+                t4 = min(0.999, max(t3 + 0.003, frac + 0.055))
+                anim = (
+                    f'    <animate attributeName="fill" values="{base_fill};{base_fill};#ffffff;#ffffff;{base_fill};{base_fill}" '
+                    f'keyTimes="0;{t1:.4f};{t2:.4f};{t3:.4f};{t4:.4f};1" dur="{dur:.2f}s" repeatCount="indefinite"/>'
+                )
+            grid_rects.append(
+                f'  <rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" rx="2.5" fill="{base_fill}">\n'
+                f"{anim}\n"
+                f"  </rect>"
+            )
+
+        snake_svg = f"""
+  <!-- Faint Grid Route Guide -->
+  <path d="{snake_path}" stroke="#20242b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Snake Body Tail (Outer & Inner Monochrome Gradient Trail) -->
+  <path d="{snake_path}" pathLength="1000" stroke="#737373" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="56 1056" opacity="0.55">
+    <animate attributeName="stroke-dashoffset" values="56;-1000" dur="{dur:.2f}s" repeatCount="indefinite"/>
+  </path>
+  <path d="{snake_path}" pathLength="1000" stroke="#e5e5e5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1026" opacity="0.9">
+    <animate attributeName="stroke-dashoffset" values="26;-1000" dur="{dur:.2f}s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Snake Head -->
+  <rect x="-5.5" y="-5.5" width="11" height="11" rx="2.5" fill="#ffffff">
+    <animateMotion path="{snake_path}" dur="{dur:.2f}s" repeatCount="indefinite" calcMode="paced"/>
+  </rect>"""
+    elif len(active_points) == 1:
+        cx, cy, base_fill = active_points[0]
+        x = int(round(cx - cell_size / 2))
+        y = int(round(cy - cell_size / 2))
+        grid_rects.append(
+            f'  <rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" rx="2.5" fill="{base_fill}">\n'
+            f'    <animate attributeName="fill" values="{base_fill};#ffffff;{base_fill}" dur="2s" repeatCount="indefinite"/>\n'
+            f"  </rect>"
+        )
+
+    active_count = len(active_points)
+    return f"""<svg width="850" height="206" viewBox="0 0 850 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="848" height="204" rx="12" fill="#0b0d10" stroke="#262626" stroke-width="1.5"/>
 
   <text x="34" y="36" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="17" font-weight="700">A year of commits in telemetry</text>
-  <text x="810" y="36" text-anchor="end" fill="#737373" font-family="Consolas, SF Mono, monospace" font-size="12">{total:,} contributions</text>
+  <text x="810" y="36" text-anchor="end" fill="#737373" font-family="Consolas, SF Mono, monospace" font-size="12">{total:,} contributions · {active_count} active days</text>
 
 {chr(10).join(grid_rects)}
+{snake_svg}
 
-  <!-- Animated Monochrome Telemetry Scanner (Replacing Airplane) -->
-  <line x1="34" y1="196" x2="810" y2="196" stroke="#1f2329" stroke-width="1.5" stroke-dasharray="4 5"/>
-  <path d="M 380 196 L 398 196 L 404 188 L 411 206 L 418 182 L 425 201 L 431 196 L 450 196" stroke="#404040" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Gliding Pulse Wake & Beacon -->
-  <rect x="34" y="194.5" width="70" height="3" rx="1.5" fill="url(#scanTrail)">
-    <animate attributeName="x" values="34;740;34" dur="7s" repeatCount="indefinite"/>
-  </rect>
-  <circle cx="104" cy="196" r="3.5" fill="#fafafa">
-    <animate attributeName="cx" values="104;810;104" dur="7s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="104" cy="196" r="8" stroke="#a3a3a3" stroke-width="1" opacity="0.6">
-    <animate attributeName="cx" values="104;810;104" dur="7s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="5;12;5" dur="1.8s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.7;0.1;0.7" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-
-  <text x="34" y="218" fill="#525252" font-family="Consolas, SF Mono, monospace" font-size="10.5">52w ago</text>
-  <text x="422" y="218" text-anchor="middle" fill="#737373" font-family="Consolas, SF Mono, monospace" font-size="10.5">commit signal</text>
-  <text x="810" y="218" text-anchor="end" fill="#525252" font-family="Consolas, SF Mono, monospace" font-size="10.5">now</text>
+  <text x="34" y="186" fill="#525252" font-family="Consolas, SF Mono, monospace" font-size="10.5">52w ago</text>
+  <text x="422" y="186" text-anchor="middle" fill="#737373" font-family="Consolas, SF Mono, monospace" font-size="10.5">streak snake · tracing active commits</text>
+  <text x="810" y="186" text-anchor="end" fill="#525252" font-family="Consolas, SF Mono, monospace" font-size="10.5">now</text>
 </svg>
 """
 
