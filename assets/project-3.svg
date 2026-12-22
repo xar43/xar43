@@ -1,14 +1,97 @@
-<svg width="418" height="155" viewBox="0 0 418 155" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="1" y="1" width="416" height="153" rx="10" fill="#0b0d10" stroke="#262626" stroke-width="1.5"/>
-  <text x="24" y="42" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="17" font-weight="600">Countora</text>
-  <text x="382" y="42" fill="#737373" font-family="Segoe UI, sans-serif" font-size="16">↗</text>
+<svg width="418" height="232" viewBox="0 0 418 232" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="416" height="230" rx="12" fill="#0b0d10" stroke="#262626" stroke-width="1.5"/>
 
-  <text x="24" y="70" fill="#a3a3a3" font-family="Segoe UI, Inter, sans-serif" font-size="13">Reel counter &amp; tracking mobile application</text>
-  <text x="24" y="90" fill="#a3a3a3" font-family="Segoe UI, Inter, sans-serif" font-size="13">with Flutter UI and native Kotlin integration.</text>
+  <!-- Visual Header: Animated Monochrome Counter Matrix -->
+  <g>
+    <!-- Row 1 -->
+    <rect x="34" y="34" width="14" height="14" rx="3" fill="#fafafa"/>
+    <rect x="53" y="34" width="14" height="14" rx="3" fill="#d4d4d4"/>
+    <rect x="72" y="34" width="14" height="14" rx="3" fill="#a3a3a3"/>
+    <rect x="91" y="34" width="14" height="14" rx="3" fill="#fafafa"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.4s" repeatCount="indefinite"/></rect>
+    <rect x="110" y="34" width="14" height="14" rx="3" fill="#737373"/>
+    <rect x="129" y="34" width="14" height="14" rx="3" fill="#525252"/>
+    <rect x="148" y="34" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="167" y="34" width="14" height="14" rx="3" fill="#404040"/>
+    <rect x="186" y="34" width="14" height="14" rx="3" fill="#171717"/>
+    <rect x="205" y="34" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="224" y="34" width="14" height="14" rx="3" fill="#525252"/>
+    <rect x="243" y="34" width="14" height="14" rx="3" fill="#737373"><animate attributeName="opacity" values="0.3;1;0.3" dur="3.1s" repeatCount="indefinite"/></rect>
+    <rect x="262" y="34" width="14" height="14" rx="3" fill="#404040"/>
+    <rect x="281" y="34" width="14" height="14" rx="3" fill="#171717"/>
+    <rect x="300" y="34" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="319" y="34" width="14" height="14" rx="3" fill="#525252"/>
+    <rect x="338" y="34" width="14" height="14" rx="3" fill="#a3a3a3"/>
+    <rect x="357" y="34" width="14" height="14" rx="3" fill="#404040"/>
 
-  <rect x="24" y="112" width="70" height="24" rx="6" fill="#171717" stroke="#2e2e2e"/>
-  <text x="59" y="128" text-anchor="middle" fill="#d4d4d4" font-family="Consolas, monospace" font-size="11">Flutter</text>
+    <!-- Row 2 -->
+    <rect x="34" y="53" width="14" height="14" rx="3" fill="#a3a3a3"/>
+    <rect x="53" y="53" width="14" height="14" rx="3" fill="#fafafa"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" begin="0.4s" repeatCount="indefinite"/></rect>
+    <rect x="72" y="53" width="14" height="14" rx="3" fill="#737373"/>
+    <rect x="91" y="53" width="14" height="14" rx="3" fill="#525252"/>
+    <rect x="110" y="53" width="14" height="14" rx="3" fill="#404040"/>
+    <rect x="129" y="53" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="148" y="53" width="14" height="14" rx="3" fill="#171717"/>
+    <rect x="167" y="53" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="186" y="53" width="14" height="14" rx="3" fill="#525252"/>
+    <rect x="205" y="53" width="14" height="14" rx="3" fill="#a3a3a3"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" repeatCount="indefinite"/></rect>
+    <rect x="224" y="53" width="14" height="14" rx="3" fill="#404040"/>
+    <rect x="243" y="53" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="262" y="53" width="14" height="14" rx="3" fill="#171717"/>
+    <rect x="281" y="53" width="14" height="14" rx="3" fill="#404040"/>
+    <rect x="300" y="53" width="14" height="14" rx="3" fill="#737373"/>
+    <rect x="319" y="53" width="14" height="14" rx="3" fill="#d4d4d4"/>
+    <rect x="338" y="53" width="14" height="14" rx="3" fill="#737373"/>
+    <rect x="357" y="53" width="14" height="14" rx="3" fill="#262626"/>
 
-  <rect x="102" y="112" width="66" height="24" rx="6" fill="#171717" stroke="#2e2e2e"/>
-  <text x="135" y="128" text-anchor="middle" fill="#d4d4d4" font-family="Consolas, monospace" font-size="11">Kotlin</text>
+    <!-- Row 3 -->
+    <rect x="34" y="72" width="14" height="14" rx="3" fill="#525252"/>
+    <rect x="53" y="72" width="14" height="14" rx="3" fill="#737373"/>
+    <rect x="72" y="72" width="14" height="14" rx="3" fill="#404040"/>
+    <rect x="91" y="72" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="110" y="72" width="14" height="14" rx="3" fill="#171717"/>
+    <rect x="129" y="72" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="148" y="72" width="14" height="14" rx="3" fill="#404040"/>
+    <rect x="167" y="72" width="14" height="14" rx="3" fill="#737373"/>
+    <rect x="186" y="72" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="205" y="72" width="14" height="14" rx="3" fill="#404040"/>
+    <rect x="224" y="72" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="243" y="72" width="14" height="14" rx="3" fill="#171717"/>
+    <rect x="262" y="72" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="281" y="72" width="14" height="14" rx="3" fill="#525252"/>
+    <rect x="300" y="72" width="14" height="14" rx="3" fill="#fafafa"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.5s" begin="0.9s" repeatCount="indefinite"/></rect>
+    <rect x="319" y="72" width="14" height="14" rx="3" fill="#a3a3a3"/>
+    <rect x="338" y="72" width="14" height="14" rx="3" fill="#404040"/>
+    <rect x="357" y="72" width="14" height="14" rx="3" fill="#171717"/>
+
+    <!-- Row 4 -->
+    <rect x="34" y="91" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="53" y="91" width="14" height="14" rx="3" fill="#404040"/>
+    <rect x="72" y="91" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="91" y="91" width="14" height="14" rx="3" fill="#171717"/>
+    <rect x="110" y="91" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="129" y="91" width="14" height="14" rx="3" fill="#404040"/>
+    <rect x="148" y="91" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="167" y="91" width="14" height="14" rx="3" fill="#171717"/>
+    <rect x="186" y="91" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="205" y="91" width="14" height="14" rx="3" fill="#404040"/>
+    <rect x="224" y="91" width="14" height="14" rx="3" fill="#525252"/>
+    <rect x="243" y="91" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="262" y="91" width="14" height="14" rx="3" fill="#171717"/>
+    <rect x="281" y="91" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="300" y="91" width="14" height="14" rx="3" fill="#525252"/>
+    <rect x="319" y="91" width="14" height="14" rx="3" fill="#737373"/>
+    <rect x="338" y="91" width="14" height="14" rx="3" fill="#262626"/>
+    <rect x="357" y="91" width="14" height="14" rx="3" fill="#171717"/>
+  </g>
+
+  <line x1="24" y1="122" x2="394" y2="122" stroke="#18181b" stroke-width="1"/>
+
+  <!-- Card Text -->
+  <text x="24" y="148" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="18" font-weight="700">Countora</text>
+  <text x="382" y="148" fill="#737373" font-family="Segoe UI, sans-serif" font-size="16">↗</text>
+
+  <text x="24" y="170" fill="#a3a3a3" font-family="Consolas, SF Mono, monospace" font-size="12">Flutter · Kotlin · Mobile Utility</text>
+
+  <text x="24" y="196" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">Reel counter &amp; focus tracking mobile app</text>
+  <text x="24" y="214" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">built with clean Flutter UI &amp; native Kotlin.</text>
 </svg>

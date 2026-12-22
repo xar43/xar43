@@ -41,3 +41,24 @@
     <img src="./assets/project-4.svg" width="49%" alt="HEALIXbot" />
   </a>
 </p>
+
+Also actively contributing to <a href="https://github.com/fossasia">FOSSASIA</a> mobile apps and open-source developer tools.
+
+### Merged pull requests
+
+<p align="center">
+  <img src="./assets/merged-prs.svg" alt="Merged Pull Requests" width="100%" />
+</p>
+
+### Toolbox
+
+Dart · Flutter · Kotlin · Python · C++ · CMake · Swift · TypeScript · JavaScript · HTML · Git · Linux
+
+### Elsewhere
+
+- Open-source contributor at **FOSSASIA** (`badgemagic-app`, `pslab-app`, `pslab-documentation`)
+- Released native Android runtime APK for [**Context_OS v1.0.0**](https://github.com/xar43/Context_OS/releases)
+
+<p align="center">
+  <img src="./assets/contributions.svg" alt="Commit Telemetry" width="100%" />
+</p>

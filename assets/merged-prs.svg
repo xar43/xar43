@@ -1,0 +1,37 @@
+<svg width="850" height="206" viewBox="0 0 850 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="barHi" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a3a3a3"/>
+      <stop offset="100%" stop-color="#fafafa"/>
+    </linearGradient>
+    <linearGradient id="barMid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#404040"/>
+      <stop offset="100%" stop-color="#a3a3a3"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="848" height="204" rx="12" fill="#0b0d10" stroke="#262626" stroke-width="1.5"/>
+  <text x="28" y="38" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="17" font-weight="700">Merged</text>
+  <text x="822" y="38" text-anchor="end" fill="#737373" font-family="Consolas, SF Mono, monospace" font-size="11.5">updated 22 Dec 2026</text>
+
+  <text x="28" y="79" fill="#fafafa" font-family="Consolas, SF Mono, monospace" font-size="12.5">fossasia/badgemagic-app</text>
+  <rect x="336" y="67" width="434" height="15" rx="5" fill="url(#barHi)">
+    <animate attributeName="width" from="0" to="434" dur="0.9s" fill="freeze"/>
+  </rect>
+  <text x="782" y="79" fill="#a3a3a3" font-family="Consolas, SF Mono, monospace" font-size="12">4</text>
+  <text x="28" y="109" fill="#d4d4d4" font-family="Consolas, SF Mono, monospace" font-size="12.5">fossasia/pslab-app</text>
+  <rect x="336" y="97" width="108" height="15" rx="5" fill="url(#barMid)">
+    <animate attributeName="width" from="0" to="108" dur="0.9s" fill="freeze"/>
+  </rect>
+  <text x="456" y="109" fill="#a3a3a3" font-family="Consolas, SF Mono, monospace" font-size="12">1</text>
+  <text x="28" y="139" fill="#d4d4d4" font-family="Consolas, SF Mono, monospace" font-size="12.5">fossasia/pslab-documentation</text>
+  <rect x="336" y="127" width="108" height="15" rx="5" fill="url(#barMid)">
+    <animate attributeName="width" from="0" to="108" dur="0.9s" fill="freeze"/>
+  </rect>
+  <text x="456" y="139" fill="#a3a3a3" font-family="Consolas, SF Mono, monospace" font-size="12">1</text>
+  <text x="28" y="169" fill="#d4d4d4" font-family="Consolas, SF Mono, monospace" font-size="12.5">firstcontributions/first-contributions</text>
+  <rect x="336" y="157" width="108" height="15" rx="5" fill="url(#barMid)">
+    <animate attributeName="width" from="0" to="108" dur="0.9s" fill="freeze"/>
+  </rect>
+  <text x="456" y="169" fill="#a3a3a3" font-family="Consolas, SF Mono, monospace" font-size="12">1</text>
+</svg>

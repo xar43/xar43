@@ -1,17 +1,47 @@
-<svg width="418" height="155" viewBox="0 0 418 155" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="1" y="1" width="416" height="153" rx="10" fill="#0b0d10" stroke="#262626" stroke-width="1.5"/>
-  <text x="24" y="42" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="17" font-weight="600">Context_OS</text>
-  <text x="382" y="42" fill="#737373" font-family="Segoe UI, sans-serif" font-size="16">↗</text>
+<svg width="418" height="232" viewBox="0 0 418 232" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="416" height="230" rx="12" fill="#0b0d10" stroke="#262626" stroke-width="1.5"/>
 
-  <text x="24" y="70" fill="#a3a3a3" font-family="Segoe UI, Inter, sans-serif" font-size="13">Context-adaptive mobile runtime &amp; dual-channel</text>
-  <text x="24" y="90" fill="#a3a3a3" font-family="Segoe UI, Inter, sans-serif" font-size="13">SOS guardian via native Kotlin &amp; ntfy.sh/SMS.</text>
+  <!-- Visual Header: Animated Dual-Channel Runtime Topology -->
+  <!-- Connector Lines -->
+  <line x1="112" y1="74" x2="164" y2="74" stroke="#404040" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="248" y1="68" x2="296" y2="52" stroke="#525252" stroke-width="1.3"/>
+  <line x1="248" y1="80" x2="296" y2="96" stroke="#525252" stroke-width="1.3"/>
 
-  <rect x="24" y="112" width="70" height="24" rx="6" fill="#171717" stroke="#2e2e2e"/>
-  <text x="59" y="128" text-anchor="middle" fill="#d4d4d4" font-family="Consolas, monospace" font-size="11">Flutter</text>
+  <!-- Node 1: Flutter UI -->
+  <rect x="34" y="56" width="78" height="36" rx="7" fill="#12151a" stroke="#525252" stroke-width="1.2"/>
+  <text x="73" y="78" text-anchor="middle" fill="#d4d4d4" font-family="Consolas, monospace" font-size="11">Flutter</text>
 
-  <rect x="102" y="112" width="66" height="24" rx="6" fill="#171717" stroke="#2e2e2e"/>
-  <text x="135" y="128" text-anchor="middle" fill="#d4d4d4" font-family="Consolas, monospace" font-size="11">Kotlin</text>
+  <!-- Node 2: Kotlin Service -->
+  <rect x="164" y="54" width="84" height="40" rx="7" fill="#171a20" stroke="#a3a3a3" stroke-width="1.3"/>
+  <text x="206" y="78" text-anchor="middle" fill="#fafafa" font-family="Consolas, monospace" font-size="11.5" font-weight="700">Kotlin</text>
 
-  <rect x="176" y="112" width="76" height="24" rx="6" fill="#171717" stroke="#2e2e2e"/>
-  <text x="214" y="128" text-anchor="middle" fill="#d4d4d4" font-family="Consolas, monospace" font-size="11">Android</text>
+  <!-- Node 3a: ntfy.sh -->
+  <rect x="296" y="34" width="88" height="30" rx="7" fill="#12151a" stroke="#737373" stroke-width="1.2"/>
+  <text x="340" y="53" text-anchor="middle" fill="#e5e5e5" font-family="Consolas, monospace" font-size="11">ntfy.sh</text>
+
+  <!-- Node 3b: SIM SMS -->
+  <rect x="296" y="82" width="88" height="30" rx="7" fill="#12151a" stroke="#737373" stroke-width="1.2"/>
+  <text x="340" y="101" text-anchor="middle" fill="#e5e5e5" font-family="Consolas, monospace" font-size="11">SIM SMS</text>
+
+  <!-- Animated Signal Pulses -->
+  <circle r="2.6" fill="#fafafa">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M112 74 L164 74"/>
+  </circle>
+  <circle r="2.6" fill="#fafafa">
+    <animateMotion dur="2.2s" begin="0.8s" repeatCount="indefinite" path="M248 68 L296 52"/>
+  </circle>
+  <circle r="2.6" fill="#a3a3a3">
+    <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M248 80 L296 96"/>
+  </circle>
+
+  <line x1="24" y1="122" x2="394" y2="122" stroke="#18181b" stroke-width="1"/>
+
+  <!-- Card Text -->
+  <text x="24" y="148" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="18" font-weight="700">Context_OS</text>
+  <text x="382" y="148" fill="#737373" font-family="Segoe UI, sans-serif" font-size="16">↗</text>
+
+  <text x="24" y="170" fill="#a3a3a3" font-family="Consolas, SF Mono, monospace" font-size="12">Flutter · Kotlin · Android v1.0.0 APK</text>
+
+  <text x="24" y="196" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">Context-adaptive mobile runtime &amp; dual-channel</text>
+  <text x="24" y="214" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">SOS guardian via ForegroundService &amp; ntfy/SMS.</text>
 </svg>
