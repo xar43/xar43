@@ -18,7 +18,7 @@
 </p>
 
 <p>
-  I’m a Computer Science undergrad at <strong>IILM University</strong> building cross-platform <strong>Flutter</strong> apps, native Android runtimes, and <strong>RAG / AI</strong> systems in Python. Currently contributing to open source at <strong>FOSSASIA</strong>.
+  I’m a Computer Science undergrad building cross-platform <strong>Flutter</strong> apps, native Android runtimes, and <strong>RAG / AI</strong> systems in Python. Currently contributing to open source at <strong>FOSSASIA</strong>.
 </p>
 
 <p align="center">
