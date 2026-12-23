@@ -3,8 +3,11 @@
 </p>
 
 <p align="center">
+  <a href="https://celadon-unicorn-b62345.netlify.app/">
+    <img src="https://img.shields.io/badge/PORTFOLIO-fafafa?style=for-the-badge&logo=vercel&logoColor=0b0d10" alt="Portfolio" />
+  </a>
   <a href="mailto:carterabiom@gmail.com">
-    <img src="https://img.shields.io/badge/EMAIL-fafafa?style=for-the-badge&logo=gmail&logoColor=0b0d10" alt="Email" />
+    <img src="https://img.shields.io/badge/EMAIL-171717?style=for-the-badge&logo=gmail&logoColor=fafafa" alt="Email" />
   </a>
   <a href="https://github.com/pulls?q=is%3Apr+author%3Axar43+is%3Amerged">
     <img src="https://img.shields.io/badge/MERGED_PRS-171717?style=for-the-badge&logo=github&logoColor=fafafa" alt="Merged PRs" />
@@ -15,7 +18,7 @@
 </p>
 
 <p>
-  I build cross-platform mobile systems, native Android runtimes, and applied AI tools. Currently contributing to open-source projects at FOSSASIA and shipping context-aware software.
+  I’m a Computer Science undergrad at <strong>IILM University</strong> building cross-platform <strong>Flutter</strong> apps, native Android runtimes, and <strong>RAG / AI</strong> systems in Python. Currently contributing to open source at <strong>FOSSASIA</strong>.
 </p>
 
 <p align="center">
@@ -42,7 +45,7 @@
   </a>
 </p>
 
-Also actively contributing to <a href="https://github.com/fossasia">FOSSASIA</a> mobile apps and open-source developer tools.
+Explore full case studies and interactive demos on my <a href="https://celadon-unicorn-b62345.netlify.app/">portfolio</a>, or see my open-source work at <a href="https://github.com/fossasia">FOSSASIA</a>.
 
 ### Merged pull requests
 
@@ -52,11 +55,13 @@ Also actively contributing to <a href="https://github.com/fossasia">FOSSASIA</a>
 
 ### Toolbox
 
-Dart · Flutter · Kotlin · Python · C++ · CMake · Swift · TypeScript · JavaScript · HTML · Git · Linux
+Python · Dart · Flutter · Kotlin · JavaScript · Java · C · LangChain · LangGraph · OpenAI · ChromaDB · Node.js · Express · WebSockets · WebRTC · Firebase · MongoDB · PostgreSQL · AWS · Git
 
 ### Elsewhere
 
 - Open-source contributor at **FOSSASIA** (`badgemagic-app`, `pslab-app`, `pslab-documentation`)
+- **Smart India Hackathon 2025** — Shortlisted in the university round (Sep 2025)
+- Benchmarked medical RAG assistant (**HEALIXbot / Medical Coach**) at **88% top-k retrieval accuracy** (15k+ chunks, 1.4s avg response)
 - Released native Android runtime APK for [**Context_OS v1.0.0**](https://github.com/xar43/Context_OS/releases)
 
 <p align="center">

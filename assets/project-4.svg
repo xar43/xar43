@@ -1,7 +1,6 @@
 <svg width="418" height="232" viewBox="0 0 418 232" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect x="1" y="1" width="416" height="230" rx="12" fill="#0b0d10" stroke="#262626" stroke-width="1.5"/>
 
-  <!-- Visual Header: Animated Monochrome Medical ECG Waveform -->
   <line x1="34" y1="74" x2="384" y2="74" stroke="#18181b" stroke-width="1"/>
   <path d="M 34 74 L 106 74 L 118 66 L 128 74 L 146 74 L 154 84 L 166 40 L 178 98 L 188 74 L 210 74 L 222 62 L 234 74 L 266 74 L 278 66 L 288 74 L 306 74 L 314 84 L 326 42 L 338 96 L 348 74 L 384 74"
         stroke="#404040" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -16,12 +15,11 @@
 
   <line x1="24" y1="122" x2="394" y2="122" stroke="#18181b" stroke-width="1"/>
 
-  <!-- Card Text -->
   <text x="24" y="148" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="18" font-weight="700">HEALIXbot</text>
   <text x="382" y="148" fill="#737373" font-family="Segoe UI, sans-serif" font-size="16">↗</text>
 
-  <text x="24" y="170" fill="#a3a3a3" font-family="Consolas, SF Mono, monospace" font-size="12">Python · Medical AI · NLP Pipeline</text>
+  <text x="24" y="170" fill="#a3a3a3" font-family="Consolas, SF Mono, monospace" font-size="12">Python · LangChain · LangGraph · ChromaDB</text>
 
-  <text x="24" y="196" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">Medical assistant chatbot powered by Python</text>
-  <text x="24" y="214" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">with modular research &amp; inference workflow.</text>
+  <text x="24" y="196" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">Medical RAG assistant over 15k+ indexed chunks</text>
+  <text x="24" y="214" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">with 88% top-k accuracy &amp; 1.4s avg response.</text>
 </svg>

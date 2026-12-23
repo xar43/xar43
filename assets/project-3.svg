@@ -1,9 +1,7 @@
 <svg width="418" height="232" viewBox="0 0 418 232" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect x="1" y="1" width="416" height="230" rx="12" fill="#0b0d10" stroke="#262626" stroke-width="1.5"/>
 
-  <!-- Visual Header: Animated Monochrome Counter Matrix -->
   <g>
-    <!-- Row 1 -->
     <rect x="34" y="34" width="14" height="14" rx="3" fill="#fafafa"/>
     <rect x="53" y="34" width="14" height="14" rx="3" fill="#d4d4d4"/>
     <rect x="72" y="34" width="14" height="14" rx="3" fill="#a3a3a3"/>
@@ -23,7 +21,6 @@
     <rect x="338" y="34" width="14" height="14" rx="3" fill="#a3a3a3"/>
     <rect x="357" y="34" width="14" height="14" rx="3" fill="#404040"/>
 
-    <!-- Row 2 -->
     <rect x="34" y="53" width="14" height="14" rx="3" fill="#a3a3a3"/>
     <rect x="53" y="53" width="14" height="14" rx="3" fill="#fafafa"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" begin="0.4s" repeatCount="indefinite"/></rect>
     <rect x="72" y="53" width="14" height="14" rx="3" fill="#737373"/>
@@ -43,7 +40,6 @@
     <rect x="338" y="53" width="14" height="14" rx="3" fill="#737373"/>
     <rect x="357" y="53" width="14" height="14" rx="3" fill="#262626"/>
 
-    <!-- Row 3 -->
     <rect x="34" y="72" width="14" height="14" rx="3" fill="#525252"/>
     <rect x="53" y="72" width="14" height="14" rx="3" fill="#737373"/>
     <rect x="72" y="72" width="14" height="14" rx="3" fill="#404040"/>
@@ -63,7 +59,6 @@
     <rect x="338" y="72" width="14" height="14" rx="3" fill="#404040"/>
     <rect x="357" y="72" width="14" height="14" rx="3" fill="#171717"/>
 
-    <!-- Row 4 -->
     <rect x="34" y="91" width="14" height="14" rx="3" fill="#262626"/>
     <rect x="53" y="91" width="14" height="14" rx="3" fill="#404040"/>
     <rect x="72" y="91" width="14" height="14" rx="3" fill="#262626"/>
@@ -86,12 +81,11 @@
 
   <line x1="24" y1="122" x2="394" y2="122" stroke="#18181b" stroke-width="1"/>
 
-  <!-- Card Text -->
   <text x="24" y="148" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="18" font-weight="700">Countora</text>
   <text x="382" y="148" fill="#737373" font-family="Segoe UI, sans-serif" font-size="16">↗</text>
 
-  <text x="24" y="170" fill="#a3a3a3" font-family="Consolas, SF Mono, monospace" font-size="12">Flutter · Kotlin · Mobile Utility</text>
+  <text x="24" y="170" fill="#a3a3a3" font-family="Consolas, SF Mono, monospace" font-size="12">Flutter · Dart · Kotlin · Sensors Plus</text>
 
-  <text x="24" y="196" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">Reel counter &amp; focus tracking mobile app</text>
-  <text x="24" y="214" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">built with clean Flutter UI &amp; native Kotlin.</text>
+  <text x="24" y="196" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">Digital wellbeing &amp; focus app that tracks phone</text>
+  <text x="24" y="214" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">habits and blocks distracting social feeds.</text>
 </svg>

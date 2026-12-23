@@ -1,16 +1,13 @@
 <svg width="418" height="232" viewBox="0 0 418 232" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect x="1" y="1" width="416" height="230" rx="12" fill="#0b0d10" stroke="#262626" stroke-width="1.5"/>
 
-  <!-- Visual Header: Animated Concentric Governance Rings -->
   <g stroke-linecap="round">
-    <!-- Left Arcs -->
     <path d="M 88 46 A 28 28 0 0 0 88 102" stroke="#525252" stroke-width="1.4"/>
     <path d="M 88 55 A 19 19 0 0 0 88 93" stroke="#a3a3a3" stroke-width="1.4"/>
     <path d="M 88 64 A 10 10 0 0 0 88 84" stroke="#fafafa" stroke-width="1.4">
       <animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" repeatCount="indefinite"/>
     </path>
 
-    <!-- Center Core Rings -->
     <circle cx="209" cy="74" r="30" stroke="#333333" stroke-width="1.2" stroke-dasharray="5 4">
       <animateTransform attributeName="transform" type="rotate" from="0 209 74" to="360 209 74" dur="14s" repeatCount="indefinite"/>
     </circle>
@@ -20,7 +17,6 @@
     <circle cx="209" cy="74" r="9" stroke="#e5e5e5" stroke-width="1.4"/>
     <circle cx="209" cy="74" r="3" fill="#fafafa"/>
 
-    <!-- Right Arcs -->
     <path d="M 330 46 A 28 28 0 0 1 330 102" stroke="#525252" stroke-width="1.4"/>
     <path d="M 330 55 A 19 19 0 0 1 330 93" stroke="#a3a3a3" stroke-width="1.4"/>
     <path d="M 330 64 A 10 10 0 0 1 330 84" stroke="#fafafa" stroke-width="1.4">
@@ -28,15 +24,13 @@
     </path>
   </g>
 
-  <!-- Subtle Header Divider -->
   <line x1="24" y1="122" x2="394" y2="122" stroke="#18181b" stroke-width="1"/>
 
-  <!-- Card Text -->
-  <text x="24" y="148" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="18" font-weight="700">Ai_Governance</text>
+  <text x="24" y="148" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="18" font-weight="700">Eye (Ai_Governance)</text>
   <text x="382" y="148" fill="#737373" font-family="Segoe UI, sans-serif" font-size="16">↗</text>
 
-  <text x="24" y="170" fill="#a3a3a3" font-family="Consolas, SF Mono, monospace" font-size="12">Dart · Flutter · XARN cloud backend</text>
+  <text x="24" y="170" fill="#a3a3a3" font-family="Consolas, SF Mono, monospace" font-size="12">Flutter · Python · LangChain · WebRTC</text>
 
-  <text x="24" y="196" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">Cross-platform AI policy &amp; compliance app</text>
-  <text x="24" y="214" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">paired with cloud governance workflows.</text>
+  <text x="24" y="196" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">Civic issue-reporting map &amp; voice/text AI policy</text>
+  <text x="24" y="214" fill="#8e959e" font-family="Segoe UI, Inter, sans-serif" font-size="13">assistant with end-to-end resolution tracking.</text>
 </svg>
