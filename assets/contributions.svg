@@ -331,6 +331,7 @@
   <rect x="784" y="148" width="11" height="11" rx="2.5" fill="#16191e"/>
   <rect x="799" y="58" width="11" height="11" rx="2.5" fill="#16191e"/>
   <rect x="799" y="118" width="11" height="11" rx="2.5" fill="#16191e"/>
+  <rect x="799" y="133" width="11" height="11" rx="2.5" fill="#16191e"/>
   <rect x="94" y="103" width="11" height="11" rx="2.5" fill="#333842">
     <animate attributeName="fill" values="#ffffff;#ffffff;#333842;#333842" keyTimes="0;0.025;0.07;1" dur="20.05s" repeatCount="indefinite"/>
   </rect>
