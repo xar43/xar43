@@ -4,15 +4,15 @@
   <line x1="425" y1="26" x2="425" y2="94" stroke="#1f1f1f" stroke-width="1"/>
   <line x1="637.5" y1="26" x2="637.5" y2="94" stroke="#1f1f1f" stroke-width="1"/>
 
-  <text x="106" y="60" text-anchor="middle" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="32" font-weight="700">7</text>
+  <text x="106" y="60" text-anchor="middle" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="32" font-weight="700">8</text>
   <text x="106" y="86" text-anchor="middle" fill="#737373" font-family="Segoe UI, Inter, sans-serif" font-size="12">pull requests merged</text>
 
-  <text x="318" y="60" text-anchor="middle" fill="#d4d4d4" font-family="Segoe UI, Inter, sans-serif" font-size="32" font-weight="700">25</text>
+  <text x="318" y="60" text-anchor="middle" fill="#d4d4d4" font-family="Segoe UI, Inter, sans-serif" font-size="32" font-weight="700">26</text>
   <text x="318" y="86" text-anchor="middle" fill="#737373" font-family="Segoe UI, Inter, sans-serif" font-size="12">repositories</text>
 
-  <text x="531" y="60" text-anchor="middle" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="32" font-weight="700">71</text>
+  <text x="531" y="60" text-anchor="middle" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="32" font-weight="700">80</text>
   <text x="531" y="86" text-anchor="middle" fill="#737373" font-family="Segoe UI, Inter, sans-serif" font-size="12">contributions this year</text>
 
-  <text x="744" y="60" text-anchor="middle" fill="#d4d4d4" font-family="Segoe UI, Inter, sans-serif" font-size="32" font-weight="700">1</text>
+  <text x="744" y="60" text-anchor="middle" fill="#d4d4d4" font-family="Segoe UI, Inter, sans-serif" font-size="32" font-weight="700">2</text>
   <text x="744" y="86" text-anchor="middle" fill="#737373" font-family="Segoe UI, Inter, sans-serif" font-size="12">stars earned</text>
 </svg>
